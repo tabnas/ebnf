@@ -11,7 +11,7 @@ specific to this crate.
 
 This crate is the EBNF FRONT-END and nothing else. It parses EBNF text
 into the notation-neutral grammar IR that
-[`tabnas-bnf`](../../bnf/rs) compiles, exactly as `ts/src/converter.ts`
+[`tabnas-bnf`](https://crates.io/crates/tabnas-bnf) compiles, exactly as `ts/src/converter.ts`
 does:
 
 ```text

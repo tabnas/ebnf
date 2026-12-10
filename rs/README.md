@@ -223,10 +223,9 @@ dependents, so `tabnas-ebnf` alone does not put `tabnas` in the extern
 prelude, and the examples above that name `tabnas::Tabnas` would not
 resolve.
 
-In this repository, `Cargo.toml` takes the engine and `tabnas-bnf` by
-path from sibling checkouts instead, and the tests take `tabnas-support`
-the same way. The release workflow swaps those paths for crates.io
-versions, and drops the test-only one, when it publishes this crate.
+In this repository, `Cargo.toml` takes the engine and `tabnas-bnf` from
+crates.io in the same way, and the tests take `tabnas-support` from
+there too, at the versions `Cargo.lock` records.
 
 ## The tree for translation
 
@@ -314,14 +313,10 @@ Each difference is measured and recorded in
 
 ## Build and test
 
-Three dependencies are path dependencies on sibling checkouts: the
-engine at `../../parser/rs`, the shared compiler at `../../bnf/rs`, and
-the fixture runner `tabnas-support` at `../../support/rs`, which is a
-dev-dependency and so is needed to TEST the crate rather than to build
-it. Clone all three beside this repository, or the command below stops
-at `failed to load source for dependency 'tabnas-support'` before it
-compiles anything. The rest of the graph comes from the registry as
-usual.
+Every dependency comes from crates.io, at the version `Cargo.lock`
+records: the engine, the shared compiler `tabnas-bnf`, and the fixture
+runner `tabnas-support`, which is a dev-dependency and so is needed to
+TEST the crate rather than to build it.
 
 ```bash
 cargo test --all-targets

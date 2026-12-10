@@ -1,11 +1,14 @@
 # Build and test all three implementations. ts/ is canonical; go/ and
 # rs/ are ports of it.
 #
-# The @tabnas siblings are published. Local build/test can resolve them
-# from sibling checkouts instead, via node_modules symlinks wired by
-# scripts/link.sh in the sibling tabnas/admin checkout. The declared
-# dependency is an ordinary `*` version range, so without those symlinks a
-# plain `npm install` gets the published package (see AGENTS.md).
+# The @tabnas siblings are published, and every runtime builds against
+# them, at the versions the manifests and lockfiles name: npm, the Go
+# module proxy and crates.io. Local work can link TypeScript to sibling
+# checkouts instead, via node_modules symlinks wired by scripts/link.sh in
+# the sibling tabnas/admin checkout; that wiring is never committed. The
+# declared dependency is an ordinary `*` version range, so without those
+# symlinks a plain `npm install` gets the published package (see
+# AGENTS.md).
 #
 # CI gates all three runtimes: the shared polyglot-ci.yml caller detects
 # go/ and runs a TypeScript and a Go job per platform, and
@@ -44,11 +47,9 @@ test-go:
 
 # --- Rust (crate in rs/) ---
 #
-# The engine and the shared compiler are PATH dependencies on sibling
-# checkouts (tabnas/parser and tabnas/bnf), and tabnas/support is a
-# dev-dependency. All three are on crates.io, but rs/Cargo.toml takes them
-# by path, so clone all three beside this repository first.
-# `ci/rust/run.sh` is the full gate.
+# The engine and the shared compiler come from crates.io (tabnas-parser,
+# tabnas-bnf), and tabnas-support is a dev-dependency from there too, at
+# the versions rs/Cargo.lock records. `ci/rust/run.sh` is the full gate.
 build-rs:
 	cd rs && cargo build --all-targets
 
